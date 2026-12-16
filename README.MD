@@ -1,12 +1,26 @@
-# Java algorithms • Search across row boundaries
+# Java algorithms · The matrix search that missed 4
 
-The collection pairs algorithm implementations with exercises and tests. Start with a subtle case where treating row and column bounds independently causes a matrix search to stop too early.
+Try to find **4** in a matrix whose rows form a single increasing sequence.
 
-## How it works
+```text
+ 0    2   [4]
+ 6    8   10
+12   14   16
+```
 
-Compare [classic binary search](src/main/java/com/codingquestions/app/BinarySearch/ClassicalBinarySearch.java) with [matrix search](src/main/java/com/codingquestions/app/BinarySearch/SearchInSortedMatrixI.java). A sorted rectangular matrix can be searched using one flat index. Divide by the column count for the row and use the remainder for the column.
+The middle value is 8. Discarding everything to the right of its column also discards 4, even though 4 belongs to an earlier row. The mistake is treating row and column bounds as independent search intervals.
 
-For a 3 by 3 matrix filled with consecutive even numbers starting at zero, the target 4 belongs at row 0, column 2. The old bounds missed it. The [JUnit regression](src/test/java/com/codingquestions/app/BinarySearch/SearchInSortedMatrixITest.java) covers every cell and intervening odd number.
+## Keep one interval
+
+For a rectangular matrix with `c` columns, flat index `k` maps to row `k / c` using integer division and column `k % c`. A midpoint comparison now eliminates a contiguous range in the same order the elements were sorted.
+
+In the example, the initial midpoint is index 4. After comparing against 8, indices 0 through 3 remain. Index 1 contains 2, then index 2 contains the target at row 0, column 2.
+
+Read [ordinary binary search](src/main/java/com/codingquestions/app/BinarySearch/ClassicalBinarySearch.java) beside [the matrix implementation](src/main/java/com/codingquestions/app/BinarySearch/SearchInSortedMatrixI.java). The key precondition is global ordering across row boundaries. Sorting each row independently would not justify the same elimination step.
+
+## Regression coverage
+
+The [JUnit test](src/test/java/com/codingquestions/app/BinarySearch/SearchInSortedMatrixITest.java) exercises each cell and missing values between cells. The [standalone harness](checks/MatrixCheck.java) provides a separate check without a Maven installation.
 
 ## Local regression check
 
@@ -22,8 +36,8 @@ For the matching JUnit test with Maven installed, run the following command.
 mvn -Dtest=SearchInSortedMatrixITest test
 ```
 
-## Results and limits
+## Verification and limits
 
 A separate local Java harness passed 4,212 searches across 81 matrix shapes, including missing keys. The full Maven suite was not used to establish that count.
 
-[Exercise index at the original revision](https://github.com/thechenyuzhang/coding-questions-app/blob/ceb04f874afe4f1704fcf39e8a38ed21d2114174/README.MD)
+[Exercise index (archive)](https://github.com/thechenyuzhang/coding-questions-app/blob/ceb04f874afe4f1704fcf39e8a38ed21d2114174/README.MD)
