@@ -46,6 +46,16 @@ public class SearchInSortedMatrixITest {
         Assertions.assertTrue(Arrays.equals(myClass.search(matrix, 1), result));
     }
 
+    @Test
+    void searchAcrossRowBoundaries() {
+        int[][] matrix = {{0, 2, 4}, {6, 8, 10}, {12, 14, 16}};
+        SearchInSortedMatrixI search = new SearchInSortedMatrixI();
+        for (int index = 0; index < 9; index++) {
+            Assertions.assertArrayEquals(new int[]{index / 3, index % 3}, search.search(matrix, index * 2));
+            Assertions.assertArrayEquals(new int[]{-1, -1}, search.search(matrix, index * 2 + 1));
+        }
+    }
+
     @AfterEach
     void tearThis() {
     }

@@ -1,2 +1,7 @@
 playground/*
 target/*
+
+# Local development files
+.DS_Store
+*.class
+out/

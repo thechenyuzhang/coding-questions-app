@@ -31,30 +31,17 @@ public class SearchInSortedMatrixI {
         int rows = matrix.length;
         int columns = matrix[0].length;
 
-        int[] left = { 0, 0 };
-        int[] right = { rows - 1, columns - 1 };
-
-        while (left[0] <= right[0] && left[1] <= right[1]) {
-            int leftIndex = left[0] * columns + left[1];
-            int rightIndex = right[0] * columns + right[1];
-            int midIndex = leftIndex + (rightIndex - leftIndex) / 2;
-            int[] mid = { midIndex / columns, midIndex % columns };
-            int midValue = matrix[mid[0]][mid[1]];
-
-            if (midValue == target) {
-                return mid;
-            } else if (midValue < target) {
-                // take the right part
-                // left = mid
-                int[] next = { (midIndex + 1) / columns, (midIndex + 1) % columns };
-                left[0] = next[0];
-                left[1] = next[1];
-            } else {
-                // take the left part
-                int[] next = { (midIndex - 1) / columns, (midIndex - 1) % columns };
-                right[0] = next[0];
-                right[1] = next[1];
-            }
+        // A row boundary can wrap the column index while the range is still valid.
+        long left = 0;
+        long right = (long) rows * columns - 1;
+        while (left <= right) {
+            long mid = left + (right - left) / 2;
+            int row = (int) (mid / columns);
+            int col = (int) (mid % columns);
+            int value = matrix[row][col];
+            if (value == target) return new int[] { row, col };
+            if (value < target) left = mid + 1;
+            else right = mid - 1;
         }
         return result;
     }
